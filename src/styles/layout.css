@@ -1,0 +1,11 @@
+/* layout.css — supplemental layout utilities */
+
+/* Ensure sections stack cleanly */
+section + section {
+  /* sections manage their own backgrounds */
+}
+
+/* Page transition fade */
+main {
+  will-change: opacity;
+}

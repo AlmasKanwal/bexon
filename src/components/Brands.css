@@ -1,0 +1,86 @@
+.brands-section {
+  background: var(--clr-bg-2);
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+  padding: 56px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.brands-label {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clr-text-dim);
+  margin-bottom: 36px;
+}
+
+.brands-track-wrap {
+  overflow: hidden;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.brands-track-wrap:last-of-type { margin-bottom: 0; }
+
+.brands-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: max-content;
+  will-change: transform;
+}
+
+.brand-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 40px;
+  white-space: nowrap;
+}
+
+.brand-dot {
+  color: var(--clr-accent);
+  font-size: 10px;
+  opacity: 0.5;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--clr-text-muted);
+  transition: color 0.3s;
+}
+
+.brand-name:hover { color: var(--clr-text); }
+
+.brand-item-dim .brand-name {
+  color: var(--clr-text-dim);
+  font-size: 15px;
+}
+
+/* Edge fades */
+.brands-fade-left,
+.brands-fade-right {
+  position: absolute;
+  top: 0;
+  width: 200px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.brands-fade-left {
+  left: 0;
+  background: linear-gradient(to right, var(--clr-bg-2), transparent);
+}
+
+.brands-fade-right {
+  right: 0;
+  background: linear-gradient(to left, var(--clr-bg-2), transparent);
+}

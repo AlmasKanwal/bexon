@@ -1,0 +1,114 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-preloader);
+  background: #080808;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: inset(0 0 0% 0);
+  overflow: hidden;
+}
+
+.pl-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.pl-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.pl-orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(212,168,67,0.18) 0%, transparent 70%);
+  top: -100px; left: -100px;
+  animation: pl-float 6s ease-in-out infinite;
+}
+
+.pl-orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(212,168,67,0.1) 0%, transparent 70%);
+  bottom: -80px; right: -80px;
+  animation: pl-float 8s ease-in-out infinite reverse;
+}
+
+@keyframes pl-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -30px) scale(1.05); }
+}
+
+.pl-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+  padding: 0 30px;
+}
+
+.pl-brand {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--font-display);
+  font-size: clamp(56px, 12vw, 96px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--clr-text);
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.pl-letter {
+  display: inline-block;
+  opacity: 0;
+}
+
+.pl-tagline {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--clr-accent);
+  margin-bottom: 48px;
+}
+
+.pl-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pl-progress-bar {
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.pl-progress-fill {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--clr-accent), var(--clr-accent-2));
+  transition: width 0.1s linear;
+}
+
+.pl-counter {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--clr-accent);
+  min-width: 40px;
+  text-align: right;
+}
